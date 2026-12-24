@@ -14,7 +14,11 @@ LINE = (
 
 
 def main() -> None:
+    # Gate guards: one plain-text line under 180 chars, no URL or hashtag,
+    # and the one smart addition (chili crisp) named in the line itself.
     assert 1 <= len(LINE) < 180, len(LINE)
+    assert "\n" not in LINE and "http" not in LINE and "#" not in LINE
+    assert "egg" in LINE and "chili crisp" in LINE and "toast" in LINE
     out_dir = "/output" if os.path.isdir("/output") or os.access("/", os.W_OK) else "output"
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
